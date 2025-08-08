@@ -22,7 +22,7 @@ const LoginSignup = () => {
 
   const login = async () => {
     let responseData;
-    await fetch(`${POER}/login`, {
+    await fetch(`${PORT}/login`, {
       method: "POST",
       headers: {
         Accept: 'application/form-data',
