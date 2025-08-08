@@ -1,13 +1,15 @@
-import React, { useEffect, useState } from 'react'
+import React, { useContext, useEffect, useState } from 'react'
 import './NewCollection.css'
 import { Item } from '../Item/Item'
+import { ShopContext } from '../../Context/ShopContext'
 
 const NewCollection = () => {
+    const { PORT } = useContext(ShopContext)
 
     const [new_collection, setNew_Collection] = useState([])
 
     useEffect(() => {
-        fetch('http://localhost:4000/newcollections')
+        fetch(`${PORT}/newcollections`)
             .then((response) => response.json())
             .then((data) => setNew_Collection(data))
     }, [])

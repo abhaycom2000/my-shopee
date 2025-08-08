@@ -1,13 +1,15 @@
-import React, { useEffect, useState } from 'react'
+import React, { useContext, useEffect, useState } from 'react'
 import './Popular.css'
 import { Item } from '../Item/Item'
+import { ShopContext } from '../../Context/ShopContext'
 
 const Popular = () => {
+    const { PORT } = useContext(ShopContext)
 
     const [popularProduct, setPopularProduct] = useState([]);
 
     useEffect(() => {
-        fetch('http://localhost:4000/popularinwomen')
+        fetch(`${PORT}/popularinwomen`)
             .then((response) => response.json())
             .then((data) => setPopularProduct(data))
     }, [])

@@ -14,14 +14,16 @@ const getDefaultCart = () => {
 const ShopContextProvider = (props) => {
     const [all_product, setAll_Product] = useState([])
     const [cartItems, setCartItems] = useState(getDefaultCart())
+    let PORT = 'http://localhost:4000' || process.env.REACT_BACKEND_URL;
+
 
     useEffect(() => {
-        fetch('http://localhost:4000/allproducts')
+        fetch(`${PORT}/allproducts`)
             .then((response) => response.json())
             .then((data) => setAll_Product(data))
 
         if (localStorage.getItem('auth-token')) {
-            fetch('http://localhost:4000/getcart', {
+            fetch(`${PORT}/getcart`, {
                 method: "POST",
                 headers: {
                     Accept: 'application/form-data',
@@ -39,7 +41,7 @@ const ShopContextProvider = (props) => {
     const addToCart = (itemId) => {
         setCartItems((prev) => ({ ...prev, [itemId]: prev[itemId] + 1 }))
         if (localStorage.getItem('auth-token')) {
-            fetch('http://localhost:4000/addtocart', {
+            fetch(`${PORT}/addtocart`, {
                 method: "POST",
                 headers: {
                     Accept: 'application/form-data',
@@ -56,7 +58,7 @@ const ShopContextProvider = (props) => {
     const removeFromCart = (itemId) => {
         setCartItems((prev) => ({ ...prev, [itemId]: prev[itemId] - 1 }))
         if (localStorage.getItem('auth-token')) {
-            fetch('http://localhost:4000/removefromcart', {
+            fetch(`${PORT}/removefromcart`, {
                 method: "POST",
                 headers: {
                     Accept: 'application/form-data',
@@ -92,7 +94,7 @@ const ShopContextProvider = (props) => {
         return totalItem
     }
 
-    const contextValue = { getTotalCartItems, all_product, cartItems, addToCart, removeFromCart, getTotalCartAmount }
+    const contextValue = { PORT, getTotalCartItems, all_product, cartItems, addToCart, removeFromCart, getTotalCartAmount }
     return (
         <ShopContext.Provider value={contextValue}>
             {props.children}
